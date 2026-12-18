@@ -1,23 +1,56 @@
-import React from 'react';
-import { useDraggable, useDroppable } from '@dnd-kit/core';
-import type { Board, Member, Task } from '../types';
+import { useDroppable, DndContext, type DragEndEvent } from "@dnd-kit/core";
+import { TaskCard } from "../tasks/TaskCard";
+import type { Board, Member, Task } from "../types";
 
+interface Props {
+  board: Board;
+  readOnly: boolean;
+  onOpen: (task: Task) => void;
+  onCreate: (columnId: number) => void;
+  onMove: (taskId: number, columnId: number) => void;
+}
+export function BoardView({
+  board,
+  readOnly,
+  onOpen,
+  onCreate,
+  onMove,
+}: Props) {
+  function onDragEnd({ active, over }: DragEndEvent) {
+    if (readOnly || !over) return;
+    const task = board.columns
+      .flatMap((column) => column.tasks)
+      .find((item) => item.id === active.id);
+    const target = board.columns.find((column) => column.id === over.id);
+    if (task && target && task.column_id !== target.id)
+      onMove(task.id, target.id);
+  }
+  return (
+    <DndContext onDragEnd={onDragEnd}>
+      <div className="board">
+        {board.columns.map((c) => (
+          <ColumnView
+            key={c.id}
+            column={c}
+            members={board.members}
+            readOnly={readOnly}
+            onOpen={onOpen}
+            onCreate={() => onCreate(c.id)}
+          />
+        ))}
+      </div>
+    </DndContext>
+  );
+}
 interface ColumnViewProps {
-  column: Board['columns'][number];
+  column: Board["columns"][number];
   members: Member[];
   readOnly: boolean;
   onOpen: (task: Task) => void;
   onCreate: () => void;
 }
 
-interface TaskCardProps {
-  task: Task;
-  members: Member[];
-  readOnly: boolean;
-  onOpen: () => void;
-}
-
-export function ColumnView({
+function ColumnView({
   column,
   members,
   readOnly,
@@ -29,16 +62,13 @@ export function ColumnView({
   });
 
   return (
-    <section
-      className={'column ' + (isOver ? 'over' : '')}
-      ref={setNodeRef}
-    >
+    <section className={"column " + (isOver ? "over" : "")} ref={setNodeRef}>
       <div className="columnhead">
         <h3>{column.name}</h3>
         <span>{column.tasks.length}</span>
       </div>
 
-      {column.tasks.map(task => (
+      {column.tasks.map((task) => (
         <TaskCard
           key={task.id}
           task={task}
@@ -54,57 +84,5 @@ export function ColumnView({
         </button>
       )}
     </section>
-  );
-}
-
-export function TaskCard({
-  task,
-  members,
-  readOnly,
-  onOpen,
-}: TaskCardProps) {
-  const { attributes, listeners, setNodeRef, transform, isDragging } =
-    useDraggable({
-      id: task.id,
-      disabled: readOnly,
-    });
-
-  const assignee = members.find(member => member.id === task.assignee_id);
-  const dragTransform = transform
-    ? `translate3d(${transform.x}px,${transform.y}px,0)`
-    : undefined;
-
-  return (
-    <article
-      ref={setNodeRef}
-      className={'task ' + (isDragging ? 'dragging' : '')}
-      style={{ transform: dragTransform }}
-    >
-      <div className="tasktop">
-        <span className="priority">{task.priority}</span>
-
-        {!readOnly && (
-          <span
-            className="handle"
-            {...listeners}
-            {...attributes}
-            aria-label="Перетащить задачу"
-          >
-            ⠿
-          </span>
-        )}
-      </div>
-
-      <button className="tasktitle" onClick={onOpen}>
-        {task.title}
-      </button>
-
-      <p>{task.description.slice(0, 90)}</p>
-
-      <div className="taskfoot">
-        <span>{assignee?.name || 'Без исполнителя'}</span>
-        <span>{task.due_date || ''}</span>
-      </div>
-    </article>
   );
 }

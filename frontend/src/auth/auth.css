@@ -1,0 +1,19 @@
+.auth {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+}
+.panel {
+  width: min(420px, 92vw);
+  background: white;
+  border-radius: 20px;
+  padding: 35px;
+  box-shadow: 0 12px 45px #23335415;
+}
+.panel form {
+  display: grid;
+  gap: 12px;
+}
+.panel h1 {
+  margin-top: 0;
+}

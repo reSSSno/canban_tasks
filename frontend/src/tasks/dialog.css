@@ -1,0 +1,44 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: #111b36a8;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  z-index: 10;
+}
+.modal {
+  background: white;
+  border-radius: 17px;
+  padding: 25px;
+  width: min(600px, 100%);
+  max-height: 90vh;
+  overflow: auto;
+  display: grid;
+  gap: 13px;
+}
+.modalhead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.modalhead h2 {
+  margin: 0;
+}
+.modal label {
+  display: grid;
+  gap: 5px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.comments {
+  max-height: 180px;
+  overflow: auto;
+}
+.comment {
+  border-bottom: 1px solid #e6eaf3;
+  padding: 9px 0;
+}
+.comment p {
+  margin: 5px 0;
+}

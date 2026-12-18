@@ -1,0 +1,59 @@
+.layout {
+  display: flex;
+  min-height: 100vh;
+}
+aside {
+  width: 255px;
+  background: white;
+  border-right: 1px solid #e5e9f3;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex-shrink: 0;
+}
+aside h2 {
+  font-size: 20px;
+  margin: 4px 0 20px;
+}
+.project {
+  background: transparent;
+  color: #293751;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.project.active {
+  background: #e8edff;
+  color: #4359ca;
+}
+.project small {
+  font-weight: 400;
+  color: #8793a8;
+}
+.logout {
+  margin-top: auto;
+}
+.workspace {
+  flex: 1;
+  min-width: 0;
+  padding: 30px;
+  overflow: hidden;
+}
+.welcome {
+  margin: 15vh auto;
+  text-align: center;
+}
+@media (max-width: 750px) {
+  .layout {
+    flex-direction: column;
+  }
+  aside {
+    width: 100%;
+    padding: 15px;
+  }
+  .workspace {
+    padding: 15px;
+  }
+}
